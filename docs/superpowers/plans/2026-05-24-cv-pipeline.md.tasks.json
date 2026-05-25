@@ -1,0 +1,86 @@
+{
+  "plan": "docs/superpowers/plans/2026-05-24-cv-pipeline.md",
+  "created": "2026-05-24",
+  "tasks": [
+    {
+      "id": "1",
+      "subject": "Task 0: Project Setup",
+      "status": "pending",
+      "files": ["cv/__init__.py", "cv/types.py", "cv/config.yaml", "requirements-cv.txt", "requirements-cv-dev.txt", "tests/__init__.py", "tests/cv/__init__.py", "tests/cv/fixtures/__init__.py", "pytest.ini"],
+      "verifyCommand": "pytest tests/cv/ -v",
+      "blockedBy": []
+    },
+    {
+      "id": "2",
+      "subject": "Task 1: checkpoint.py",
+      "status": "pending",
+      "files": ["cv/checkpoint.py", "tests/cv/test_checkpoint.py"],
+      "verifyCommand": "pytest tests/cv/test_checkpoint.py -v",
+      "blockedBy": ["1"]
+    },
+    {
+      "id": "3",
+      "subject": "Task 2: team_classifier.py",
+      "status": "pending",
+      "files": ["cv/team_classifier.py", "tests/cv/test_team_classifier.py"],
+      "verifyCommand": "pytest tests/cv/test_team_classifier.py -v",
+      "blockedBy": ["1"]
+    },
+    {
+      "id": "4",
+      "subject": "Task 3: ball_tracker.py",
+      "status": "pending",
+      "files": ["cv/ball_tracker.py", "tests/cv/test_ball_tracker.py"],
+      "verifyCommand": "pytest tests/cv/test_ball_tracker.py -v",
+      "blockedBy": ["3"]
+    },
+    {
+      "id": "5",
+      "subject": "Task 4: analytics.py",
+      "status": "pending",
+      "files": ["cv/analytics.py", "tests/cv/test_analytics.py"],
+      "verifyCommand": "pytest tests/cv/test_analytics.py -v",
+      "blockedBy": ["4"]
+    },
+    {
+      "id": "6",
+      "subject": "Task 5: homography.py",
+      "status": "pending",
+      "files": ["cv/homography.py", "tests/cv/test_homography.py"],
+      "verifyCommand": "pytest tests/cv/test_homography.py -v",
+      "blockedBy": ["1"]
+    },
+    {
+      "id": "7",
+      "subject": "Task 6: exporters.py",
+      "status": "pending",
+      "files": ["cv/exporters.py", "tests/cv/test_exporters.py"],
+      "verifyCommand": "pytest tests/cv/test_exporters.py -v",
+      "blockedBy": ["5"]
+    },
+    {
+      "id": "8",
+      "subject": "Task 7: scene_validator.py",
+      "status": "pending",
+      "files": ["cv/scene_validator.py", "tests/cv/test_scene_validator.py"],
+      "verifyCommand": "pytest tests/cv/test_scene_validator.py -v",
+      "blockedBy": ["1"]
+    },
+    {
+      "id": "9",
+      "subject": "Task 8: main.py",
+      "status": "pending",
+      "files": ["cv/main.py", "tests/cv/test_main.py"],
+      "verifyCommand": "pytest tests/cv/test_main.py -v",
+      "blockedBy": ["5", "6", "7", "8"]
+    },
+    {
+      "id": "10",
+      "subject": "Task 9: Slim Modal wrapper",
+      "status": "pending",
+      "files": ["modal_pipeline/pipeline.py", "modal_pipeline/requirements.txt"],
+      "verifyCommand": "pytest tests/cv/ -v && wc -l modal_pipeline/pipeline.py",
+      "blockedBy": ["9"]
+    }
+  ]
+}
