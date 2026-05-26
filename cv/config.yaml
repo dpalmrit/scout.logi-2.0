@@ -1,0 +1,49 @@
+# cv/config.yaml — all tuneable parameters for the sl2 CV pipeline
+model:
+  yolo_weights: yolov8x.pt
+  yolo_imgsz: 1280
+  batch_size: 8
+  stride: 5              # process every Nth frame
+
+team_classifier:
+  n_clusters: 5          # A, B, GK_A, GK_B, REF
+  temporal_vote_frames: 15
+  hsv_mask_h_low: 35
+  hsv_mask_h_high: 85
+  hsv_mask_s_min: 40     # pitch-green exclusion
+
+homography:
+  lk_median_threshold_px: 10.0
+  lk_window_frames: 10
+  ema_alpha: 0.15
+  ransac_reproj_threshold: 5.0
+  residual_reject_px: 20.0
+
+ball_tracker:
+  kalman_process_noise: 0.1
+  kalman_measurement_noise: 1.0
+  max_interpolation_frames: 10
+  id_switch_guard_kmh: 42.0
+
+analytics:
+  walk_kmh: 7.0
+  jog_kmh: 14.0
+  run_kmh: 21.0
+  sprint_kmh: 21.0
+  sprint_debounce_frames: 3
+  possession_gate_frames: 8
+  possession_null_kmh: 30.0
+  ema_alpha: 0.35
+  pitch_width_m: 68.0
+  pitch_length_m: 105.0
+  low_confidence_min_frames: 50
+  heatmap_grid_w: 52
+  heatmap_grid_h: 34
+  fps_assumed: 25.0      # used only for km/h conversion; actual timing uses PTS
+
+checkpoint:
+  interval_frames: 500
+
+scene_validator:
+  min_green_ratio: 0.25
+  max_frame_diff: 0.6
