@@ -49,9 +49,9 @@ the bucket/function name before any deploy command.
 
 **Approved CLI commands (pre-authorized):**
 ```bash
-vercel --prod          # deploy to production
-modal deploy modal_pipeline/pipeline.py
-modal run modal_pipeline/pipeline.py::orchestrate
+vercel --prod                            # deploy to production
+modal deploy modal_pipeline/pipeline.py  # deploy CV pipeline GPU worker
+python3 -m pytest tests/cv/ -v           # run CV pipeline test suite
 ```
 
 ---
@@ -64,7 +64,7 @@ modal run modal_pipeline/pipeline.py::orchestrate
 - `@phosphor-icons/react` — no emojis anywhere
 - NextAuth v4 — Google OAuth, JWT session strategy
 - `@aws-sdk/client-s3` — lab job storage (`pitchscout-lab-485231031194`)
-- Modal — GPU inference (YOLOv8x + ByteTrack + SigLIP)
+- Modal — GPU inference (YOLOv8x + ByteTrack + HSV KMeans team classifier)
 - `d3` + `d3-delaunay` — Voronoi/Radar/Trajectory visualisations
 
 ---
@@ -106,9 +106,31 @@ lib/
   s3.ts       — S3 job storage helpers
   modal.ts    — Modal pipeline trigger
   types.ts    — Shared TypeScript types
+cv/                            — Modular Python CV pipeline (37 tests, all green)
+  __init__.py
+  config.yaml                  — All tuneable params (thresholds, model names)
+  types.py                     — Shared dataclasses: BallState, PlayerFrame, MatchStats, …
+  main.py                      — Orchestrator: loads config, runs full pipeline, uploads results
+  scene_validator.py           — Green-ratio + frame-diff: filters replays/crowd shots
+  team_classifier.py           — HSV KMeans n=5: A, B, GK_A, GK_B, REF
+  homography.py                — Contour-RANSAC + EMA smoothing + rolling 10-frame LK guard
+  ball_tracker.py              — Kalman (x,y,vx,vy) + velocity guard + possession null state
+  analytics.py                 — Distance, velocity zones, sprint debounce, possession, heatmap
+  exporters.py                 — players.csv, ball.csv, events.csv, match_summary.json, heatmaps/
+  checkpoint.py                — Frame-level JSON checkpoint every 500 frames → S3
+tests/
+  cv/
+    test_checkpoint.py         — 5 tests
+    test_team_classifier.py    — 4 tests
+    test_ball_tracker.py       — 5 tests
+    test_analytics.py          — 5 tests
+    test_homography.py         — 4 tests
+    test_exporters.py          — 5 tests
+    test_scene_validator.py    — 5 tests
+    test_main.py               — 4 tests
 modal_pipeline/
-  pipeline.py          — YOLOv8 + ByteTrack + SigLIP GPU pipeline
-  requirements.txt     — Modal image dependencies
+  pipeline.py                  — Thin Modal wrapper (89 lines): delegates to cv.main.run()
+  requirements.txt             — Modal image deps (SigLIP/UMAP/transformers removed)
 ```
 
 ---
@@ -162,3 +184,8 @@ Subfolders:
   - `$0.55` per 90-min video at T4 pricing
   - Orchestrate uses spawn + S3 polling (no starmap blocking)
   - Stats/trajectory homography fallback for img-coord pipeline
+- **2026-05-25/26** — CV pipeline refactor (modular `cv/` package)
+  - Designed 8-module architecture; fixed 3 spec issues (velocity zones, homography matching, team classifier accumulation)
+  - Implemented all 10 tasks TDD: `checkpoint`, `team_classifier`, `ball_tracker`, `analytics`, `homography`, `exporters`, `scene_validator`, `main` — 37/37 tests passing
+  - Key fixes vs old monolith: n=5 KMeans (was n=2), PTS timestamps (not frame_idx/fps), rolling LK median (not single-frame), contour-RANSAC (not mismatched point arrays), all-tracks classify (not per-track)
+  - Modal wrapper slimmed 777 → 89 lines; SigLIP/UMAP/transformers removed from deps
