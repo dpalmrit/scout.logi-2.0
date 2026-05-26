@@ -1,14 +1,15 @@
-# For local dev/IDE tooling only.
-# The Modal image is built from the pip_install() call in pipeline.py, not this file.
+# cv/ pipeline dependencies — used by the Modal image and local dev.
+# Removed: transformers, sentencepiece, umap-learn, roboflow-sports (SigLIP retired)
 ultralytics>=8.3
 supervision>=0.25
 boto3>=1.34
 torch
 torchvision
-transformers>=4.40
 scikit-learn>=1.4
-umap-learn>=0.5
 opencv-python-headless>=4.9
 numpy>=1.26
-roboflow-sports
+scipy>=1.12.0
+pandas>=2.2.0
+matplotlib>=3.8.0
+PyYAML>=6.0
 Pillow>=10.0

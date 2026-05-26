@@ -116,6 +116,9 @@ ball_tracker:
   id_switch_guard_kmh: 42      # discard if implied speed exceeds this
 
 analytics:
+  walk_kmh: 7                  # < 7 km/h = walk
+  jog_kmh: 14                  # 7–14 = jog
+  run_kmh: 21                  # 14–21 = run  (sprint is above sprint_kmh)
   sprint_kmh: 21
   sprint_debounce_frames: 3
   possession_gate_frames: 8
@@ -168,6 +171,13 @@ Steps:
    flickering on partially-occluded frames.
 6. Return `track_id → label` mapping.
 
+**Classifier accumulation (Phase 1):** `classify()` must receive crops from
+**all active tracks simultaneously**, not one track at a time. In `main.py`,
+buffer crops per track across frames. Call `classify()` once per
+`temporal_vote_frames` on the full `{track_id: [crops]}` dict. Do NOT call
+classify with a single-track dict — KMeans requires comparative samples across
+all teams to assign cluster labels meaningfully.
+
 **Key fix vs pipeline.py:** n=2 → n=5. The old classifier merged GK and referee
 into the two team clusters, corrupting possession and event attribution.
 
@@ -182,11 +192,24 @@ RANSAC homography from detected pitch-line keypoints to standard pitch coordinat
 
 Steps:
 1. Canny edge detection → Hough lines on green-masked frame.
-2. RANSAC `findHomography` on matched pitch-line intersections.
-3. Apply EMA smoothing to H matrix (`alpha=0.15`).
-4. Lucas-Kanade optical flow on detected pitch-line segments — rolling 10-frame
+2. Find line intersections (candidate pitch landmarks). Match them to known
+   pitch coordinates by geometric constraints: the boundary rectangle,
+   midline, and penalty arc give ~8–12 matchable points. Specifically:
+   - Detect the outer boundary rectangle corners (4 pts → pitch corners in m)
+   - Detect midline × touchline intersections (2 pts)
+   - Collect matched (image_pt, pitch_pt_m) correspondence pairs
+3. RANSAC `findHomography(src_pts, dst_pts_m)` on matched correspondence pairs
+   (src and dst must be same length N ≥ 4).
+4. Apply EMA smoothing to H matrix (`alpha=0.15`).
+5. Lucas-Kanade optical flow on detected pitch-line segments — rolling 10-frame
    median shift. If median > `lk_median_threshold_px`, trigger recompute.
-5. Store residual (mean reprojection error) in result.
+6. Store residual (mean reprojection error) in result.
+
+**Matching strategy (Phase 1 — fixed camera):** Detect the largest rectangular
+contour in the green-masked frame; its 4 corners are the pitch boundary corners.
+Map them to `[(0,0), (68,0), (68,105), (0,105)]` in metres by aspect-ratio
+ordering (top-left, top-right, bottom-right, bottom-left). If fewer than 4
+corners are detected, return `valid=False`.
 
 **`valid=False`** when residual exceeds threshold or insufficient pitch lines detected.
 Invalid frames are excluded from distance and possession calculations and flagged
