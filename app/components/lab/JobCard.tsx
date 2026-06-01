@@ -90,7 +90,7 @@ export default function JobCard({ job: initialJob }: JobCardProps) {
         )
       case 'done':
         return (
-          <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#00e676]/15 text-[#00e676] text-xs font-medium">
+          <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#36D17D]/15 text-[#36D17D] text-xs font-medium">
             <CheckCircle size={12} weight="bold" />
             Done
           </span>
@@ -113,7 +113,7 @@ export default function JobCard({ job: initialJob }: JobCardProps) {
   }
 
   return (
-    <div className="rounded-xl border border-[#1a2e1f] bg-[#0d1f12] p-5 flex flex-col gap-3 hover:border-[#00e676]/30 transition-colors">
+    <div className="rounded-xl border border-[rgba(246,244,239,0.08)] bg-[#181D26] p-5 flex flex-col gap-3 hover:border-[#36D17D]/30 transition-colors">
       {/* Top row: filename + badge */}
       <div className="flex items-start justify-between gap-3">
         <p className="text-white font-medium text-sm truncate flex-1" title={job.filename}>
@@ -159,7 +159,7 @@ export default function JobCard({ job: initialJob }: JobCardProps) {
           {job.status === 'done' && (
             <Link
               href={`/lab/results/${job.id}`}
-              className="flex items-center gap-1 text-[#00e676] text-xs font-medium hover:underline"
+              className="flex items-center gap-1 text-[#36D17D] text-xs font-medium hover:underline"
             >
               View Results <ArrowRight size={12} weight="bold" />
             </Link>

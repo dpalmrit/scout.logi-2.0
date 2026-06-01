@@ -4,8 +4,8 @@ export default function LoginPage({ searchParams }: { searchParams: { error?: st
   const denied = searchParams.error === 'AccessDenied'
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-[#080f0a]">
-      <div className="border border-[#00e676]/20 rounded-2xl p-10 flex flex-col items-center gap-6 w-full max-w-sm bg-[#0d1f12]">
+    <main className="min-h-screen flex items-center justify-center bg-[#11151C]">
+      <div className="border border-[#36D17D]/20 rounded-2xl p-10 flex flex-col items-center gap-6 w-full max-w-sm bg-[#181D26]">
         <div className="text-center">
           <h1 className="text-white font-bold text-2xl tracking-tight">PitchScout Lab</h1>
           <p className="text-white/40 text-sm mt-1">Private research access</p>

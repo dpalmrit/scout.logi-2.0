@@ -27,7 +27,7 @@ type VizProps = {
 
 function RadarStub({ results, frameIdx, onFrameChange }: VizProps) {
   return (
-    <div className="flex items-center justify-center h-64 rounded-xl border border-[#1a2e1f] bg-[#0d1f12]">
+    <div className="flex items-center justify-center h-64 rounded-xl border border-[rgba(246,244,239,0.08)] bg-[#181D26]">
       <p className="text-gray-400 text-sm">Radar view — coming soon</p>
       {/* RadarCanvas will replace this in Task 10 */}
     </div>
@@ -36,7 +36,7 @@ function RadarStub({ results, frameIdx, onFrameChange }: VizProps) {
 
 function VoronoiStub({ results, frameIdx, onFrameChange }: VizProps) {
   return (
-    <div className="flex items-center justify-center h-64 rounded-xl border border-[#1a2e1f] bg-[#0d1f12]">
+    <div className="flex items-center justify-center h-64 rounded-xl border border-[rgba(246,244,239,0.08)] bg-[#181D26]">
       <p className="text-gray-400 text-sm">Voronoi view — coming soon</p>
       {/* VoronoiView will replace this in Task 11 */}
     </div>
@@ -45,7 +45,7 @@ function VoronoiStub({ results, frameIdx, onFrameChange }: VizProps) {
 
 function TrajectoryStub({ results, frameIdx, onFrameChange }: VizProps) {
   return (
-    <div className="flex items-center justify-center h-64 rounded-xl border border-[#1a2e1f] bg-[#0d1f12]">
+    <div className="flex items-center justify-center h-64 rounded-xl border border-[rgba(246,244,239,0.08)] bg-[#181D26]">
       <p className="text-gray-400 text-sm">Trajectory view — coming soon</p>
       {/* TrajectoryView will replace this in Task 12 */}
     </div>
@@ -54,7 +54,7 @@ function TrajectoryStub({ results, frameIdx, onFrameChange }: VizProps) {
 
 function StatsStub({ results, frameIdx, onFrameChange }: VizProps) {
   return (
-    <div className="flex items-center justify-center h-64 rounded-xl border border-[#1a2e1f] bg-[#0d1f12]">
+    <div className="flex items-center justify-center h-64 rounded-xl border border-[rgba(246,244,239,0.08)] bg-[#181D26]">
       <p className="text-gray-400 text-sm">Stats panel — coming soon</p>
       {/* StatsPanel will replace this in Task 13 */}
     </div>
@@ -198,7 +198,7 @@ export default function ResultsPage({
   // ---------------------------------------------------------------------------
 
   return (
-    <main className="min-h-screen bg-[#080f0a] text-white">
+    <main className="min-h-screen bg-[#11151C] text-white">
       <div className="max-w-4xl mx-auto px-4 py-10 flex flex-col gap-8">
 
         {/* Header */}
@@ -210,7 +210,7 @@ export default function ResultsPage({
             <ArrowLeft size={16} weight="bold" />
             back to Dashboard
           </Link>
-          <span className="text-[#1a2e1f]">|</span>
+          <span className="text-[rgba(246,244,239,0.15)]">|</span>
           <h1 className="text-xl font-bold tracking-tight text-white">
             PitchScout Lab — Analysis
           </h1>
@@ -219,19 +219,19 @@ export default function ResultsPage({
         {/* Loading */}
         {loading && (
           <div className="flex items-center justify-center py-24">
-            <CircleNotch size={32} className="text-[#00e676] animate-spin" weight="bold" />
+            <CircleNotch size={32} className="text-[#36D17D] animate-spin" weight="bold" />
           </div>
         )}
 
         {/* Not ready (409) */}
         {!loading && notReady && (
-          <div className="rounded-xl border border-[#1a2e1f] bg-[#0d1f12] px-6 py-12 text-center flex flex-col items-center gap-4">
+          <div className="rounded-xl border border-[rgba(246,244,239,0.08)] bg-[#181D26] px-6 py-12 text-center flex flex-col items-center gap-4">
             <p className="text-white/70 text-base">
               Analysis in progress — check back later
             </p>
             <Link
               href="/lab/dashboard"
-              className="text-sm text-[#00e676] hover:underline"
+              className="text-sm text-[#36D17D] hover:underline"
             >
               ← back to Dashboard
             </Link>
@@ -244,7 +244,7 @@ export default function ResultsPage({
             <p className="text-red-400 text-sm">{error}</p>
             <Link
               href="/lab/dashboard"
-              className="text-sm text-[#00e676] hover:underline self-start"
+              className="text-sm text-[#36D17D] hover:underline self-start"
             >
               ← back to Dashboard
             </Link>
@@ -256,7 +256,7 @@ export default function ResultsPage({
           <div className="flex flex-col gap-6">
 
             {/* Tab bar */}
-            <nav className="flex gap-0 border-b border-[#1a2e1f]">
+            <nav className="flex gap-0 border-b border-[rgba(246,244,239,0.08)]">
               {TABS.map((tab) => {
                 const isActive = activeTab === tab.id
                 return (
@@ -266,7 +266,7 @@ export default function ResultsPage({
                     className={[
                       'px-5 py-3 text-sm font-medium transition-colors border-b-2 -mb-px',
                       isActive
-                        ? 'text-[#00e676] border-[#00e676]'
+                        ? 'text-[#36D17D] border-[#36D17D]'
                         : 'text-gray-400 border-transparent hover:text-white',
                     ].join(' ')}
                   >
@@ -277,7 +277,7 @@ export default function ResultsPage({
             </nav>
 
             {/* Tab content panel */}
-            <div className="rounded-xl border border-[#1a2e1f] bg-[#0d1f12] p-4">
+            <div className="rounded-xl border border-[rgba(246,244,239,0.08)] bg-[#181D26] p-4">
               {renderTabContent()}
             </div>
 
@@ -297,7 +297,7 @@ export default function ResultsPage({
                     max={results.frames.length - 1}
                     value={frameIdx}
                     onChange={(e) => setFrameIdx(Number(e.target.value))}
-                    className="w-full accent-[#00e676] cursor-pointer"
+                    className="w-full accent-[#36D17D] cursor-pointer"
                   />
                 </div>
               )}

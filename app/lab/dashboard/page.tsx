@@ -56,14 +56,14 @@ export default function DashboardPage() {
   )
 
   return (
-    <main className="min-h-screen bg-[#080f0a] text-white">
+    <main className="min-h-screen bg-[#11151C] text-white">
       <div className="max-w-3xl mx-auto px-4 py-10 flex flex-col gap-10">
         {/* Header */}
         <header className="flex items-center justify-between">
           <h1 className="text-2xl font-bold tracking-tight text-white">PitchScout Lab</h1>
           <button
             onClick={() => signOut({ callbackUrl: '/lab/login' })}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#1a2e1f] text-white/50 text-sm hover:text-white hover:border-[#00e676]/40 transition-colors"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[rgba(246,244,239,0.08)] text-white/50 text-sm hover:text-white hover:border-[#36D17D]/40 transition-colors"
           >
             <SignOut size={16} weight="bold" />
             Sign out
@@ -83,7 +83,7 @@ export default function DashboardPage() {
 
           {loading && (
             <div className="flex items-center justify-center py-16">
-              <CircleNotch size={28} className="text-[#00e676] animate-spin" weight="bold" />
+              <CircleNotch size={28} className="text-[#36D17D] animate-spin" weight="bold" />
             </div>
           )}
 
@@ -94,7 +94,7 @@ export default function DashboardPage() {
           )}
 
           {!loading && !fetchError && jobs.length === 0 && (
-            <div className="rounded-xl border border-[#1a2e1f] bg-[#0d1f12] px-6 py-12 text-center">
+            <div className="rounded-xl border border-[rgba(246,244,239,0.08)] bg-[#181D26] px-6 py-12 text-center">
               <p className="text-white/30 text-sm">
                 No analyses yet. Upload a match video to get started.
               </p>

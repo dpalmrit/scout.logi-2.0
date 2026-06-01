@@ -167,10 +167,10 @@ export default function UploadZone({ onUploadComplete }: UploadZoneProps) {
 
   const borderClass =
     state === 'dragging'
-      ? 'border-[#00e676] bg-[#00e676]/5'
+      ? 'border-[#36D17D] bg-[#36D17D]/5'
       : state === 'error'
-      ? 'border-red-500/50 bg-[#0d1f12]'
-      : 'border-[#1a2e1f] bg-[#0d1f12] hover:border-[#00e676]/40 hover:bg-[#0d1f12]/80'
+      ? 'border-red-500/50 bg-[#181D26]'
+      : 'border-[rgba(246,244,239,0.08)] bg-[#181D26] hover:border-[#36D17D]/40 hover:bg-[#181D26]/80'
 
   return (
     <div
@@ -192,8 +192,8 @@ export default function UploadZone({ onUploadComplete }: UploadZoneProps) {
       <div className="flex flex-col items-center justify-center gap-4 p-10 min-h-[200px] text-center">
         {state === 'idle' && (
           <>
-            <div className="w-14 h-14 rounded-full bg-[#00e676]/10 flex items-center justify-center">
-              <UploadSimple size={28} className="text-[#00e676]" weight="bold" />
+            <div className="w-14 h-14 rounded-full bg-[#36D17D]/10 flex items-center justify-center">
+              <UploadSimple size={28} className="text-[#36D17D]" weight="bold" />
             </div>
             <div>
               <p className="text-white font-semibold text-base">Drop a match video here</p>
@@ -204,10 +204,10 @@ export default function UploadZone({ onUploadComplete }: UploadZoneProps) {
 
         {state === 'dragging' && (
           <>
-            <div className="w-14 h-14 rounded-full bg-[#00e676]/20 flex items-center justify-center">
-              <UploadSimple size={28} className="text-[#00e676]" weight="bold" />
+            <div className="w-14 h-14 rounded-full bg-[#36D17D]/20 flex items-center justify-center">
+              <UploadSimple size={28} className="text-[#36D17D]" weight="bold" />
             </div>
-            <p className="text-[#00e676] font-semibold text-base">Release to upload</p>
+            <p className="text-[#36D17D] font-semibold text-base">Release to upload</p>
           </>
         )}
 
@@ -219,11 +219,11 @@ export default function UploadZone({ onUploadComplete }: UploadZoneProps) {
             </div>
             <div className="w-full h-2 rounded-full bg-white/10 overflow-hidden">
               <div
-                className="h-full rounded-full bg-[#00e676] transition-all duration-300"
+                className="h-full rounded-full bg-[#36D17D] transition-all duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>
-            <p className="text-[#00e676] text-sm font-medium tabular-nums">{progress}% uploaded</p>
+            <p className="text-[#36D17D] text-sm font-medium tabular-nums">{progress}% uploaded</p>
           </div>
         )}
 
@@ -238,7 +238,7 @@ export default function UploadZone({ onUploadComplete }: UploadZoneProps) {
             </div>
             <button
               onClick={(e) => { e.stopPropagation(); retry() }}
-              className="mt-1 px-4 py-2 rounded-lg bg-[#1a2e1f] text-[#00e676] text-sm font-medium hover:bg-[#00e676]/15 transition-colors"
+              className="mt-1 px-4 py-2 rounded-lg bg-[rgba(246,244,239,0.08)] text-[#36D17D] text-sm font-medium hover:bg-[#36D17D]/15 transition-colors"
             >
               Try again
             </button>

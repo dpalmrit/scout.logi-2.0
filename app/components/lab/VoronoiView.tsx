@@ -132,7 +132,7 @@ export default function VoronoiView({ results, frameIdx }: VizProps) {
         aria-label="Voronoi territory diagram"
       >
         {/* Pitch background */}
-        <rect width={CW} height={CH} fill="#0d1f12" />
+        <rect width={CW} height={CH} fill="#181D26" />
 
         {/* Voronoi cells (rendered below pitch lines) */}
         {cellPaths.filter((cell) => cell.d).map((cell, i) => (
@@ -141,7 +141,7 @@ export default function VoronoiView({ results, frameIdx }: VizProps) {
             d={cell.d}
             fill={
               cell.team === 0
-                ? 'rgba(0, 230, 118, 0.2)'
+                ? 'rgba(54, 209, 125, 0.2)'
                 : 'rgba(255, 82, 82, 0.2)'
             }
             stroke="rgba(255,255,255,0.1)"
@@ -181,7 +181,7 @@ export default function VoronoiView({ results, frameIdx }: VizProps) {
           const color = isRef
             ? '#ffeb3b'
             : player.team === 0
-            ? '#00e676'
+            ? '#36D17D'
             : '#ff5252'
           const r = isRef ? 6 : 8
           const alpha = isRef ? 1 : player.role === 'goalkeeper' ? 0.9 : 0.7
@@ -221,7 +221,7 @@ export default function VoronoiView({ results, frameIdx }: VizProps) {
         <div className="flex w-full h-3 rounded overflow-hidden">
           <div
             style={{ width: `${pct0}%` }}
-            className="bg-[#00e676] bg-opacity-60 transition-all duration-300"
+            className="bg-[#36D17D] bg-opacity-60 transition-all duration-300"
           />
           <div
             style={{ width: `${pct1}%` }}

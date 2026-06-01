@@ -9,7 +9,7 @@ const CH = 680
 
 function drawPitch(ctx: CanvasRenderingContext2D) {
   // Background
-  ctx.fillStyle = '#0d1f12'
+  ctx.fillStyle = '#181D26'
   ctx.fillRect(0, 0, CW, CH)
 
   ctx.strokeStyle = 'rgba(255,255,255,0.3)'
@@ -109,7 +109,7 @@ export default function RadarCanvas({ results, frameIdx, onFrameChange }: VizPro
         alpha = 1
         radius = 6
       } else if (player.team === 0) {
-        color = '#00e676'
+        color = '#36D17D'
         alpha = player.role === 'goalkeeper' ? 0.9 : 0.7
         radius = 8
       } else {

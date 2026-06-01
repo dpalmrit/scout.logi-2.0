@@ -126,7 +126,7 @@ export default function TrajectoryView({ results, frameIdx, onFrameChange }: Viz
       aria-label="Ball trajectory path"
     >
       {/* Pitch background */}
-      <rect width={CW} height={CH} fill="#0d1f12" />
+      <rect width={CW} height={CH} fill="#181D26" />
 
       {/* Pitch markings */}
       <PitchLines />
@@ -164,7 +164,7 @@ export default function TrajectoryView({ results, frameIdx, onFrameChange }: Viz
           cy={endPt.y}
           r={8}
           fill="#ffffff"
-          stroke="#00e676"
+          stroke="#36D17D"
           strokeWidth={2}
         />
       )}
@@ -175,8 +175,8 @@ export default function TrajectoryView({ results, frameIdx, onFrameChange }: Viz
           cx={currentPoint.x}
           cy={currentPoint.y}
           r={10}
-          fill="rgba(0,230,118,0.6)"
-          stroke="#00e676"
+          fill="rgba(54,209,125,0.6)"
+          stroke="#36D17D"
           strokeWidth={2}
         />
       )}
