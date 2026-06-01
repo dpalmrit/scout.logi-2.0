@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef } from 'react'
+import { motion } from 'framer-motion'
 
 export default function ScrollReveal({
   children,
@@ -10,27 +10,19 @@ export default function ScrollReveal({
   delay?: number
   className?: string
 }) {
-  const ref = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => el.classList.add('visible'), delay)
-          observer.unobserve(el)
-        }
-      },
-      { threshold: 0.08 }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [delay])
-
   return (
-    <div ref={ref} className={`reveal ${className}`}>
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{
+        duration: 0.72,
+        ease: [0.16, 1, 0.3, 1],
+        delay: delay / 1000,
+      }}
+    >
       {children}
-    </div>
+    </motion.div>
   )
 }

@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 body {
-  background-color: #080f0a;
-  color: #e8f5ec;
+  background-color: #11151C;
+  color: #F6F4EF;
   overflow-x: hidden;
 }
 
@@ -13,8 +13,8 @@ body::before {
   position: fixed;
   inset: 0;
   background-image:
-    repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(0,230,118,0.018) 60px, rgba(0,230,118,0.018) 61px),
-    repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(0,230,118,0.013) 60px, rgba(0,230,118,0.013) 61px);
+    repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(54,209,125,0.016) 60px, rgba(54,209,125,0.016) 61px),
+    repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(58,157,242,0.011) 60px, rgba(58,157,242,0.011) 61px);
   pointer-events: none;
   z-index: 0;
 }
@@ -24,8 +24,19 @@ body::before {
   50% { transform: translateY(-14px) rotate(1.5deg); }
 }
 
+@keyframes bloom {
+  0%   { transform: scale(0.82); opacity: 0.50; }
+  12%  { transform: scale(1.50); opacity: 1.00; }
+  34%  { transform: scale(1.00); opacity: 0.95; }
+  100% { transform: scale(1.00); opacity: 0.95; }
+}
+
 .float-card {
   animation: float 6s ease-in-out infinite;
+}
+
+.bloom-dot {
+  animation: bloom 2.8s ease-in-out infinite;
 }
 
 .reveal {
@@ -43,6 +54,11 @@ body::before {
   .float-card {
     animation: none;
     transform: rotate(1.5deg);
+  }
+
+  .bloom-dot {
+    animation: none;
+    transform: none;
   }
 
   .reveal {
