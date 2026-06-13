@@ -36,7 +36,7 @@ export default function HowItWorks() {
           How it works
         </div>
         <h2 className="text-4xl md:text-5xl font-bold tracking-tight leading-none mb-4">Three steps to a full analysis</h2>
-        <p className="leading-relaxed mb-16 max-w-[440px]" style={{ color: 'rgba(246,244,239,0.5)' }}>
+        <p className="leading-relaxed mb-16 max-w-[440px]" style={{ color: 'rgba(246,244,239,0.62)' }}>
           No complicated setup. No specialist hardware. Just upload footage and let the AI do the work.
         </p>
 
@@ -76,7 +76,7 @@ export default function HowItWorks() {
                         {step.title}
                       </h3>
                     </div>
-                    <p className="leading-relaxed ml-[52px]" style={{ color: 'rgba(246,244,239,0.5)' }}>{step.description}</p>
+                    <p className="leading-relaxed ml-[52px]" style={{ color: 'rgba(246,244,239,0.62)' }}>{step.description}</p>
                   </div>
                 </div>
               </ScrollReveal>

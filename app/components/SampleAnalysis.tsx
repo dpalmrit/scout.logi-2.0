@@ -59,7 +59,7 @@ export default function SampleAnalysis() {
           Sample Analysis
         </div>
         <h2 className="text-4xl md:text-5xl font-bold tracking-tight leading-none mb-4">What your report looks like</h2>
-        <p className="leading-relaxed mb-12 max-w-[440px]" style={{ color: 'rgba(246,244,239,0.5)' }}>
+        <p className="leading-relaxed mb-12 max-w-[440px]" style={{ color: 'rgba(246,244,239,0.62)' }}>
           Precise metrics, AI observations, and coaching insights — delivered the moment analysis is complete.
         </p>
 
