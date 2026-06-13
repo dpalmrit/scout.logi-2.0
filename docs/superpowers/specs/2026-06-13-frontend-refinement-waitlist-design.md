@@ -66,12 +66,20 @@ Visitor → WaitlistForm (client component, in EarlyAccess)
 
 | File | Action | Purpose |
 |------|--------|---------|
-| `lib/email.ts` | create | SES client (default credential provider chain) + `sendWaitlistNotification({name,email})` returning the branded HTML alert. |
+| `lib/email.ts` | create | SES client (default credential provider chain) + `sendWaitlistNotification({name,email})` and `sendContactMessage({name,email,message})`, each returning branded HTML and sent via a shared internal `sendEmail()` helper. |
 | `app/api/waitlist/route.ts` | create | `POST` handler: parse JSON, validate, honeypot check, call `sendWaitlistNotification`, return JSON. `runtime = 'nodejs'`. |
 | `app/components/WaitlistForm.tsx` | create | `'use client'` form (name + email), submit/loading/success/error states, honeypot field, Framer Motion consistent with site. |
 | `app/components/EarlyAccess.tsx` | modify | Replace the right-column static trust-list block with `<WaitlistForm />`. Keep the trust items as supporting copy under/around the form. |
 | `app/components/Hero.tsx` | modify | Add primary CTA "Join the waitlist" (anchor → `#early-access`) beside existing "How it works"; rebalance column; remove duplicated 160px brand mark. |
-| `app/components/Footer.tsx` | modify | `© 2025` → `© 2026`. |
+| `app/components/Footer.tsx` | modify | `© 2025` → `© 2026`; add nav links to the five new pages (Privacy, Terms, About, FAQ, Contact). |
+| `app/about/page.tsx` | create | About page — story / what PitchScout does. Real copy. |
+| `app/faq/page.tsx` | create | FAQ page — common pre-launch questions. Real copy. |
+| `app/privacy/page.tsx` | create | Privacy Policy — drafted boilerplate, marked `DRAFT — pending legal review`. |
+| `app/terms/page.tsx` | create | Terms of Service — drafted boilerplate, marked `DRAFT — pending legal review`. |
+| `app/contact/page.tsx` | create | Contact page with a message form (name + email + message), reusing email infra. |
+| `app/components/ContactForm.tsx` | create | `'use client'` form for the contact page; submit/loading/success/error + honeypot. |
+| `app/api/contact/route.ts` | create | `POST` handler mirroring `/api/waitlist`: validate → `sendContactMessage` → JSON. |
+| `app/components/PageShell.tsx` | create | Shared layout wrapper for the static pages (Nav + max-width prose container + Footer) so all five pages are visually consistent. |
 | `app/globals.css` | modify | Delete unused `.reveal`, `.float-card`, `.bloom-dot` + their keyframes and reduced-motion entries. Bump shared body-text opacity tokens. |
 | IAM `pitchscout-lab-s3-policy` | modify | Add statement: `Allow ses:SendEmail`, `Resource` scoped to the verified identity ARN `arn:aws:ses:us-east-1:485231031194:identity/pitchscout.ai` (least privilege). |
 
@@ -149,6 +157,28 @@ Reuses existing `AWS_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`.
 
 ---
 
+## 7a. Additional pages
+
+Five new routes, all wrapped in a shared `PageShell` (Nav + centered prose
+container using site tokens + Footer) so they read as one family. Each gets
+proper `metadata` (title/description) for SEO. All linked from the Footer.
+
+| Route | Content | Notes |
+|-------|---------|-------|
+| `/about` | Story + what PitchScout does, drawn from existing landing copy. | Real copy. |
+| `/faq` | ~6–8 Q&A: what footage works, file size/formats, how long analysis takes, cost during early access, privacy, who it's for. | Real copy; answers must stay consistent with landing claims. |
+| `/privacy` | Data collected (name, email, uploaded footage), how it's used, retention, the "no player names stored" claim, contact for requests. | **`DRAFT — pending legal review`** banner at top. |
+| `/terms` | Acceptance, early-access/beta disclaimer, acceptable use, IP, liability limits, contact. | **`DRAFT — pending legal review`** banner at top. |
+| `/contact` | `ContactForm` (name + email + message) → `/api/contact` → `sendContactMessage` → `WAITLIST_NOTIFY_EMAIL`, Reply-To = sender. | Replaces the Footer `mailto:` with a real page. |
+
+**Consistency rule:** FAQ/Privacy answers about footage formats, file-size limit
+(5 GB per HowItWorks), privacy ("no names stored"), and pricing ("free during
+early access") must match the exact claims already on the landing page — no new
+promises introduced.
+
+The contact email reuses the same SES path as the waitlist; `/api/contact`
+mirrors `/api/waitlist` (validation, honeypot, error contract in §5).
+
 ## 8. Testing / verification
 
 - `npm run build` passes (no RSC server/client boundary errors — `WaitlistForm`
@@ -161,12 +191,16 @@ Reuses existing `AWS_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`.
   doubleclick/YouTube ad noise.
 - Lab pages (`/lab/*`) unaffected — no shared component touched except possibly
   shared tokens; spot-check `/lab/login`.
+- All five new routes render via `PageShell`, are reachable from the Footer, carry
+  correct `metadata`, and look consistent; `/contact` submits → email arrives.
+- Privacy/Terms show the `DRAFT — pending legal review` banner.
 
 ---
 
 ## 9. Out of scope
 
 - Visitor confirmation email + official outbound template (deferred).
+- Lawyer-reviewed legal copy — Privacy/Terms ship as clearly-marked drafts.
 - Google Workspace setup for receiving at help@/support@ (user will tackle).
 - Vercel → AWS migration (code is built migration-ready; migration itself separate).
 - Persisting signups to a datastore.
