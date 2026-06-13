@@ -1,0 +1,85 @@
+{
+  "planPath": "docs/superpowers/plans/2026-06-13-frontend-refinement-waitlist.md",
+  "tasks": [
+    {
+      "id": 1,
+      "subject": "Task 1: SES email module + dependency + env + IAM",
+      "status": "completed",
+      "description": "**Goal:** Single email module sending branded internal notifications via SES, plus dependency, env vars, and IAM permission.\n\n**Files:** package.json, lib/email.ts, .env.production.local, IAM pitchscout-lab-s3 (ses:SendEmail)\n\n**Verify:** npm run build\n\n```json:metadata\n{\"files\": [\"package.json\", \"lib/email.ts\", \".env.production.local\"], \"verifyCommand\": \"npm run build\", \"acceptanceCriteria\": [\"@aws-sdk/client-sesv2 in deps\", \"exports sendWaitlistNotification + sendContactMessage\", \"default credential provider chain\", \"IAM user has ses:SendEmail\", \"npm run build passes\"]}\n```"
+    },
+    {
+      "id": 2,
+      "subject": "Task 2: Waitlist API route",
+      "status": "completed",
+      "blockedBy": [1],
+      "description": "**Goal:** POST /api/waitlist validates {name,email}, drops honeypot, sends waitlist notification.\n\n**Files:** app/api/waitlist/route.ts\n\n**Verify:** npm run build\n\n```json:metadata\n{\"files\": [\"app/api/waitlist/route.ts\"], \"verifyCommand\": \"npm run build\", \"acceptanceCriteria\": [\"valid → 200 + send\", \"invalid → 400 no send\", \"honeypot → 200 no send\", \"SES failure → 500\", \"npm run build passes\"]}\n```"
+    },
+    {
+      "id": 3,
+      "subject": "Task 3: Contact API route",
+      "status": "completed",
+      "blockedBy": [1],
+      "description": "**Goal:** POST /api/contact mirrors waitlist route plus required message field.\n\n**Files:** app/api/contact/route.ts\n\n**Verify:** npm run build\n\n```json:metadata\n{\"files\": [\"app/api/contact/route.ts\"], \"verifyCommand\": \"npm run build\", \"acceptanceCriteria\": [\"valid → 200 + send\", \"invalid/empty message → 400\", \"honeypot → 200 no send\", \"npm run build passes\"]}\n```"
+    },
+    {
+      "id": 4,
+      "subject": "Task 4: WaitlistForm component + EarlyAccess integration",
+      "status": "completed",
+      "blockedBy": [2],
+      "description": "**Goal:** Client form (name+email) posting to /api/waitlist with loading/success/error + honeypot, wired into EarlyAccess.\n\n**Files:** app/components/WaitlistForm.tsx, app/components/EarlyAccess.tsx\n\n**Verify:** npm run build\n\n```json:metadata\n{\"files\": [\"app/components/WaitlistForm.tsx\", \"app/components/EarlyAccess.tsx\"], \"verifyCommand\": \"npm run build\", \"acceptanceCriteria\": [\"name+email+honeypot+submit\", \"loading/success/error states\", \"privacy link near submit\", \"EarlyAccess uses WaitlistForm\", \"npm run build passes\"]}\n```"
+    },
+    {
+      "id": 5,
+      "subject": "Task 5: ContactForm component",
+      "status": "completed",
+      "blockedBy": [3],
+      "description": "**Goal:** Client form (name+email+message) posting to /api/contact, same state pattern as WaitlistForm.\n\n**Files:** app/components/ContactForm.tsx\n\n**Verify:** npm run build\n\n```json:metadata\n{\"files\": [\"app/components/ContactForm.tsx\"], \"verifyCommand\": \"npm run build\", \"acceptanceCriteria\": [\"name+email+message+honeypot+submit\", \"loading/success/error states\", \"npm run build passes\"]}\n```"
+    },
+    {
+      "id": 6,
+      "subject": "Task 6: Hero CTA row + remove duplicate brand mark",
+      "status": "completed",
+      "description": "**Goal:** Three-action CTA row (Join the waitlist / How it works / Log in); remove standalone 160px mark; raise body opacity to 0.62.\n\n**Files:** app/components/Hero.tsx\n\n**Verify:** npm run build\n\n```json:metadata\n{\"files\": [\"app/components/Hero.tsx\"], \"verifyCommand\": \"npm run build\", \"acceptanceCriteria\": [\"three-action CTA row\", \"duplicate 160px mark removed\", \"body opacity → 0.62\", \"npm run build passes\"]}\n```"
+    },
+    {
+      "id": 7,
+      "subject": "Task 7: Nav — Log in link",
+      "status": "completed",
+      "description": "**Goal:** Persistent Log in button (→ /lab) in desktop list + mobile menu.\n\n**Files:** app/components/Nav.tsx\n\n**Verify:** npm run build\n\n```json:metadata\n{\"files\": [\"app/components/Nav.tsx\"], \"verifyCommand\": \"npm run build\", \"acceptanceCriteria\": [\"desktop Log in button\", \"mobile Log in entry\", \"links → /lab\", \"npm run build passes\"]}\n```"
+    },
+    {
+      "id": 8,
+      "subject": "Task 8: Footer + globals.css cleanup & contrast",
+      "status": "completed",
+      "description": "**Goal:** Footer 2026 + five page links; strip dead CSS; raise low-contrast body text to 0.62.\n\n**Files:** app/components/Footer.tsx, app/globals.css, app/components/HowItWorks.tsx, app/components/SampleAnalysis.tsx\n\n**Verify:** npm run build; grep finds no dead CSS\n\n```json:metadata\n{\"files\": [\"app/components/Footer.tsx\", \"app/globals.css\", \"app/components/HowItWorks.tsx\", \"app/components/SampleAnalysis.tsx\"], \"verifyCommand\": \"npm run build\", \"acceptanceCriteria\": [\"footer 2026 + 5 links\", \"dead CSS removed\", \"contrast bumped to 0.62\", \"npm run build passes\"]}\n```"
+    },
+    {
+      "id": 9,
+      "subject": "Task 9: PageShell + About + FAQ pages",
+      "status": "completed",
+      "description": "**Goal:** Shared PageShell wrapper + About + FAQ with real copy consistent with landing claims.\n\n**Files:** app/components/PageShell.tsx, app/about/page.tsx, app/faq/page.tsx\n\n**Verify:** npm run build\n\n```json:metadata\n{\"files\": [\"app/components/PageShell.tsx\", \"app/about/page.tsx\", \"app/faq/page.tsx\"], \"verifyCommand\": \"npm run build\", \"acceptanceCriteria\": [\"PageShell Nav+container+Footer\", \"/about + /faq with metadata\", \"FAQ matches landing claims\", \"npm run build passes\"]}\n```"
+    },
+    {
+      "id": 10,
+      "subject": "Task 10: Privacy + Terms pages (draft)",
+      "status": "completed",
+      "blockedBy": [9],
+      "description": "**Goal:** Privacy + Terms drafted boilerplate with DRAFT — pending legal review banner.\n\n**Files:** app/components/DraftBanner.tsx, app/privacy/page.tsx, app/terms/page.tsx\n\n**Verify:** npm run build\n\n```json:metadata\n{\"files\": [\"app/components/DraftBanner.tsx\", \"app/privacy/page.tsx\", \"app/terms/page.tsx\"], \"verifyCommand\": \"npm run build\", \"acceptanceCriteria\": [\"both via PageShell + metadata\", \"draft banner on both\", \"required sections covered\", \"npm run build passes\"]}\n```"
+    },
+    {
+      "id": 11,
+      "subject": "Task 11: Contact page",
+      "status": "completed",
+      "blockedBy": [9, 5],
+      "description": "**Goal:** /contact page rendering ContactForm through PageShell + mailto fallback.\n\n**Files:** app/contact/page.tsx\n\n**Verify:** npm run build\n\n```json:metadata\n{\"files\": [\"app/contact/page.tsx\"], \"verifyCommand\": \"npm run build\", \"acceptanceCriteria\": [\"/contact via PageShell + metadata + ContactForm\", \"mailto fallback line\", \"npm run build passes\"]}\n```"
+    },
+    {
+      "id": 12,
+      "subject": "Task 12: Full build + visual QA verification",
+      "status": "completed",
+      "blockedBy": [4, 6, 7, 8, 10, 11],
+      "description": "**Goal:** Confirm whole site builds clean and every change renders across landing + five pages.\n\n**Files:** none (verification)\n\n**Verify:** npm run build + Playwright route checks\n\n```json:metadata\n{\"files\": [], \"verifyCommand\": \"npm run build\", \"acceptanceCriteria\": [\"npm run build passes\", \"landing CTAs + nav + footer correct\", \"waitlist submit success state\", \"five pages render via PageShell + draft banners\", \"no new console errors\"]}\n```"
+    }
+  ],
+  "lastUpdated": "2026-06-13T23:32:00Z"
+}

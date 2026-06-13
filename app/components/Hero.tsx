@@ -1,7 +1,6 @@
 'use client'
 import { motion } from 'framer-motion'
 import { CheckCircle } from '@phosphor-icons/react'
-import PitchScoutMark, { PitchScoutWordmark } from './PitchScoutMark'
 import AnimatedShaderBackground from '@/components/ui/animated-shader-background'
 
 const trust = [
@@ -29,17 +28,6 @@ export default function Hero() {
       {/* Content */}
       <div className="relative flex flex-col justify-center flex-1 px-8 md:px-16 lg:px-[80px] pt-28 pb-16 lg:py-32 max-w-4xl" style={{ zIndex: 1 }}>
 
-        {/* Feature mark */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.88 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: EASE, delay: 0.05 }}
-          className="mb-8 flex items-center gap-5"
-        >
-          <PitchScoutMark size={160} dark animate className="shrink-0" />
-          <PitchScoutWordmark size={44} dark />
-        </motion.div>
-
         {/* Eyebrow */}
         <motion.div {...fadeUp(0.18)} className="inline-flex items-center gap-2.5 w-fit mb-8 rounded-full px-4 py-2 border"
           style={{ background: 'rgba(58,157,242,0.07)', borderColor: 'rgba(58,157,242,0.25)' }}
@@ -60,19 +48,33 @@ export default function Hero() {
 
         {/* Sub */}
         <motion.p {...fadeUp(0.34)} className="text-base leading-relaxed mb-8 max-w-[560px]"
-          style={{ color: 'rgba(246,244,239,0.5)' }}
+          style={{ color: 'rgba(246,244,239,0.62)' }}
         >
           Upload a clip. Our AI scouts every touch, run, and decision — and delivers a detailed performance report once analysis is complete. No subscriptions. No setup. Just results.
         </motion.p>
 
-        {/* CTA */}
-        <motion.div {...fadeUp(0.44)} className="flex gap-4 flex-wrap mb-10">
+        {/* CTA row */}
+        <motion.div {...fadeUp(0.44)} className="flex gap-3 flex-wrap items-center mb-10">
+          <a
+            href="#early-access"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded font-semibold text-sm tracking-wide uppercase transition-all duration-300"
+            style={{ background: '#36D17D', color: '#11151C', textDecoration: 'none' }}
+          >
+            Join the waitlist
+          </a>
           <a
             href="#how"
             className="inline-flex items-center gap-2 px-6 py-3 rounded font-semibold text-sm tracking-wide uppercase border transition-all duration-300 text-[#F6F4EF] border-[rgba(255,255,255,0.14)] hover:text-[#3A9DF2] hover:border-[rgba(58,157,242,0.4)]"
             style={{ textDecoration: 'none' }}
           >
             How it works
+          </a>
+          <a
+            href="/lab"
+            className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium tracking-wide transition-colors duration-200 text-[rgba(246,244,239,0.55)] hover:text-[#F6F4EF]"
+            style={{ textDecoration: 'none' }}
+          >
+            Log in
           </a>
         </motion.div>
 
@@ -90,7 +92,7 @@ export default function Hero() {
               className="flex items-center gap-2"
             >
               <CheckCircle size={14} weight="fill" style={{ color: i === 1 ? '#3A9DF2' : '#36D17D', flexShrink: 0 }} />
-              <span className="text-xs" style={{ color: 'rgba(246,244,239,0.45)' }}>{item}</span>
+              <span className="text-xs" style={{ color: 'rgba(246,244,239,0.62)' }}>{item}</span>
             </motion.div>
           ))}
         </motion.div>

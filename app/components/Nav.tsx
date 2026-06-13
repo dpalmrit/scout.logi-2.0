@@ -43,6 +43,15 @@ export default function Nav() {
               </a>
             </li>
           ))}
+          <li>
+            <a
+              href="/lab"
+              className="inline-flex items-center px-4 py-2 rounded-lg text-sm font-semibold border transition-all duration-200 text-[#F6F4EF] border-[rgba(255,255,255,0.16)] hover:border-[rgba(58,157,242,0.45)] hover:text-[#3A9DF2]"
+              style={{ textDecoration: 'none' }}
+            >
+              Log in
+            </a>
+          </li>
         </motion.ul>
 
         <button
@@ -86,6 +95,14 @@ export default function Nav() {
                 {l.label}
               </a>
             ))}
+            <a
+              href="/lab"
+              onClick={() => setOpen(false)}
+              className="py-4 text-base transition-colors duration-200"
+              style={{ color: '#3A9DF2', textDecoration: 'none' }}
+            >
+              Log in
+            </a>
           </motion.div>
         )}
       </AnimatePresence>
