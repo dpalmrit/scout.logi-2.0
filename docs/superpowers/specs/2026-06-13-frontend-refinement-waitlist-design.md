@@ -70,7 +70,8 @@ Visitor → WaitlistForm (client component, in EarlyAccess)
 | `app/api/waitlist/route.ts` | create | `POST` handler: parse JSON, validate, honeypot check, call `sendWaitlistNotification`, return JSON. `runtime = 'nodejs'`. |
 | `app/components/WaitlistForm.tsx` | create | `'use client'` form (name + email), submit/loading/success/error states, honeypot field, Framer Motion consistent with site. |
 | `app/components/EarlyAccess.tsx` | modify | Replace the right-column static trust-list block with `<WaitlistForm />`. Keep the trust items as supporting copy under/around the form. |
-| `app/components/Hero.tsx` | modify | Add primary CTA "Join the waitlist" (anchor → `#early-access`) beside existing "How it works"; rebalance column; remove duplicated 160px brand mark. |
+| `app/components/Hero.tsx` | modify | CTA row: primary "Join the waitlist" (anchor → `#early-access`), secondary "How it works", and "Log in" (→ `/lab`). Rebalance column; remove duplicated 160px brand mark. |
+| `app/components/Nav.tsx` | modify | Add a "Log in" link (→ `/lab`) on the right of the nav (desktop list + mobile menu), styled as a subtle button so it reads as the persistent account entry point. |
 | `app/components/Footer.tsx` | modify | `© 2025` → `© 2026`; add nav links to the five new pages (Privacy, Terms, About, FAQ, Contact). |
 | `app/about/page.tsx` | create | About page — story / what PitchScout does. Real copy. |
 | `app/faq/page.tsx` | create | FAQ page — common pre-launch questions. Real copy. |
@@ -142,11 +143,17 @@ Reuses existing `AWS_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`.
 
 ## 7. Polish details
 
-- **Hero:** Two CTAs in a row — primary "Join the waitlist" (filled, signal-green
-  or electric-blue accent) + secondary "How it works" (current ghost style).
-  Remove the standalone 160px `PitchScoutMark` from the Hero (nav already carries
-  the lockup); keep the eyebrow + headline. Optionally widen the content column
-  or add intentional right-side treatment so the void reads as deliberate.
+- **Hero:** CTA row — primary "Join the waitlist" (filled, signal-green or
+  electric-blue accent) + secondary "How it works" (current ghost style) +
+  "Log in" (→ `/lab`, ghost/text style, lowest visual weight so it doesn't
+  compete with the waitlist conversion). Remove the standalone 160px
+  `PitchScoutMark` from the Hero (nav already carries the lockup); keep the
+  eyebrow + headline. Optionally widen the content column or add intentional
+  right-side treatment so the void reads as deliberate.
+- **Nav:** Add "Log in" (→ `/lab`) at top-right as a subtle bordered button —
+  the persistent account entry point, present in both the desktop link list and
+  the mobile menu. Routes logged-in users to `/lab/dashboard`, others to
+  `/lab/login`, via the existing `/lab` redirect.
 - **Contrast:** Raise recurring `rgba(246,244,239,0.45)` / `0.5` body text to
   ~`0.62`. Apply consistently across Hero, HowItWorks, SampleAnalysis, EarlyAccess.
 - **Footer year:** 2026.
